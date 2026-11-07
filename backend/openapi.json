@@ -1,0 +1,1129 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AFTERMARK IR API",
+    "description": "Memory-aware incident response backend",
+    "version": "0.4.0"
+  },
+  "paths": {
+    "/replay/capabilities": {
+      "get": {
+        "tags": [
+          "simulated replay"
+        ],
+        "summary": "Capabilities",
+        "operationId": "capabilities_replay_capabilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Capabilities"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/replay/sessions": {
+      "post": {
+        "tags": [
+          "simulated replay"
+        ],
+        "summary": "Create",
+        "operationId": "create_replay_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReplay"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/replay/sessions/{session_id}": {
+      "get": {
+        "tags": [
+          "simulated replay"
+        ],
+        "summary": "Retrieve",
+        "operationId": "retrieve_replay_sessions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/replay/sessions/{session_id}/control": {
+      "post": {
+        "tags": [
+          "simulated replay"
+        ],
+        "summary": "Control",
+        "operationId": "control_replay_sessions__session_id__control_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ControlReplay"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayState"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Stale revision or invalid lifecycle transition"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/memory/health": {
+      "get": {
+        "summary": "Memory Health",
+        "operationId": "memory_health_memory_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/incidents": {
+      "get": {
+        "summary": "List Incidents",
+        "operationId": "list_incidents_incidents_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/incidents/{incident_id}/analyze": {
+      "post": {
+        "summary": "Analyze",
+        "operationId": "analyze_incidents__incident_id__analyze_post",
+        "parameters": [
+          {
+            "name": "incident_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Incident Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/incidents/{incident_id}/decisions": {
+      "post": {
+        "summary": "Record Decision",
+        "operationId": "record_decision_incidents__incident_id__decisions_post",
+        "parameters": [
+          {
+            "name": "incident_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Incident Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/memory/retain": {
+      "post": {
+        "summary": "Retain Memory",
+        "operationId": "retain_memory_memory_retain_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetainRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/memory/trace/{trace_id}": {
+      "get": {
+        "summary": "Get Trace",
+        "operationId": "get_trace_memory_trace__trace_id__get",
+        "parameters": [
+          {
+            "name": "trace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trace Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalyzeRequest": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "memory_on",
+              "memory_off"
+            ],
+            "title": "Mode"
+          },
+          "input_revision": {
+            "type": "integer",
+            "title": "Input Revision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "input_revision"
+        ],
+        "title": "AnalyzeRequest"
+      },
+      "Capabilities": {
+        "properties": {
+          "protocol_version": {
+            "type": "integer",
+            "const": 1,
+            "title": "Protocol Version",
+            "default": 1
+          },
+          "simulated": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulated",
+            "default": true
+          },
+          "replay": {
+            "type": "boolean",
+            "title": "Replay",
+            "default": true
+          },
+          "commands": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Commands",
+            "default": [
+              "create",
+              "start",
+              "pause",
+              "step",
+              "reset",
+              "retrieve"
+            ]
+          },
+          "memory_isolation": {
+            "type": "string",
+            "const": "session_local_synthetic",
+            "title": "Memory Isolation",
+            "default": "session_local_synthetic"
+          },
+          "provider_bank_verified": {
+            "type": "boolean",
+            "const": false,
+            "title": "Provider Bank Verified",
+            "default": false
+          },
+          "cold_learning": {
+            "type": "boolean",
+            "const": false,
+            "title": "Cold Learning",
+            "default": false
+          },
+          "blocker": {
+            "type": "string",
+            "title": "Blocker",
+            "default": "No separately provisioned Hindsight demo bank has been verified. Cold learning is disabled; replay never calls Hindsight."
+          }
+        },
+        "type": "object",
+        "title": "Capabilities"
+      },
+      "Comparison": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "memory_on",
+              "memory_off"
+            ],
+            "title": "Mode"
+          },
+          "input_revision": {
+            "type": "integer",
+            "title": "Input Revision"
+          },
+          "memory_status": {
+            "type": "string",
+            "enum": [
+              "off",
+              "synthetic_history"
+            ],
+            "title": "Memory Status"
+          },
+          "memory": {
+            "items": {
+              "$ref": "#/components/schemas/SyntheticMemory"
+            },
+            "type": "array",
+            "title": "Memory"
+          },
+          "gate": {
+            "$ref": "#/components/schemas/Gate"
+          },
+          "action_id": {
+            "type": "string",
+            "const": "read-only-diagnostic",
+            "title": "Action Id",
+            "default": "read-only-diagnostic"
+          },
+          "recommended_next_step": {
+            "type": "string",
+            "title": "Recommended Next Step"
+          },
+          "executed": {
+            "type": "boolean",
+            "const": false,
+            "title": "Executed",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "input_revision",
+          "memory_status",
+          "memory",
+          "gate",
+          "recommended_next_step"
+        ],
+        "title": "Comparison"
+      },
+      "ControlReplay": {
+        "properties": {
+          "command": {
+            "type": "string",
+            "enum": [
+              "start",
+              "pause",
+              "step",
+              "reset"
+            ],
+            "title": "Command"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "command",
+          "expected_revision"
+        ],
+        "title": "ControlReplay"
+      },
+      "CreateReplay": {
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 42
+          },
+          "profile": {
+            "type": "string",
+            "const": "synthetic_history",
+            "title": "Profile",
+            "default": "synthetic_history"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CreateReplay"
+      },
+      "DecisionRequest": {
+        "properties": {
+          "analysis_id": {
+            "type": "string",
+            "title": "Analysis Id"
+          },
+          "input_revision": {
+            "type": "integer",
+            "title": "Input Revision"
+          },
+          "action_id": {
+            "type": "string",
+            "enum": [
+              "read-only-diagnostic",
+              "disable-new-checkout"
+            ],
+            "title": "Action Id"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "investigate"
+            ],
+            "title": "Decision"
+          },
+          "simulated": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "analysis_id",
+          "input_revision",
+          "action_id",
+          "decision",
+          "simulated"
+        ],
+        "title": "DecisionRequest"
+      },
+      "Gate": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "blocked",
+              "needs_review"
+            ],
+            "title": "Status"
+          },
+          "policy_version": {
+            "type": "string",
+            "title": "Policy Version"
+          },
+          "input_revision": {
+            "type": "integer",
+            "title": "Input Revision"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/GateCheck"
+            },
+            "type": "array",
+            "title": "Checks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "policy_version",
+          "input_revision",
+          "checks"
+        ],
+        "title": "Gate"
+      },
+      "GateCheck": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "historical": {
+            "type": "string",
+            "title": "Historical"
+          },
+          "current": {
+            "type": "string",
+            "title": "Current"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ],
+            "title": "Status"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Refs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "label",
+          "historical",
+          "current",
+          "status",
+          "explanation",
+          "evidence_refs"
+        ],
+        "title": "GateCheck"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ReplayEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "sequence": {
+            "type": "integer",
+            "title": "Sequence"
+          },
+          "simulated_at": {
+            "type": "string",
+            "title": "Simulated At"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "historical_simulated_success",
+              "environment_change",
+              "blocked_historical_remediation"
+            ],
+            "title": "Kind"
+          },
+          "incident": {
+            "$ref": "#/components/schemas/ReplayIncident"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "comparison": {
+            "items": {
+              "$ref": "#/components/schemas/Comparison"
+            },
+            "type": "array",
+            "title": "Comparison"
+          },
+          "simulated": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulated",
+            "default": true
+          },
+          "executed": {
+            "type": "boolean",
+            "const": false,
+            "title": "Executed",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "sequence",
+          "simulated_at",
+          "kind",
+          "incident",
+          "description",
+          "comparison"
+        ],
+        "title": "ReplayEvent"
+      },
+      "ReplayEvidence": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "observed_at": {
+            "type": "string",
+            "title": "Observed At"
+          },
+          "source_ref": {
+            "type": "string",
+            "title": "Source Ref"
+          },
+          "source_kind": {
+            "type": "string",
+            "const": "synthetic_fixture",
+            "title": "Source Kind",
+            "default": "synthetic_fixture"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "value",
+          "observed_at",
+          "source_ref"
+        ],
+        "title": "ReplayEvidence"
+      },
+      "ReplayIncident": {
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "title": "Incident Id"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service",
+            "default": "checkout-api"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment",
+            "default": "isolated-replay"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "flag": {
+            "type": "string",
+            "enum": [
+              "on",
+              "absent"
+            ],
+            "title": "Flag"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision",
+            "default": 1
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/ReplayEvidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "incident_id",
+          "version",
+          "flag",
+          "evidence"
+        ],
+        "title": "ReplayIncident"
+      },
+      "ReplayState": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "profile": {
+            "type": "string",
+            "const": "synthetic_history",
+            "title": "Profile",
+            "default": "synthetic_history"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision",
+            "default": 1
+          },
+          "generation": {
+            "type": "integer",
+            "title": "Generation",
+            "default": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "running",
+              "paused",
+              "completed"
+            ],
+            "title": "Status",
+            "default": "ready"
+          },
+          "cursor": {
+            "type": "integer",
+            "title": "Cursor",
+            "default": 0
+          },
+          "total_events": {
+            "type": "integer",
+            "const": 3,
+            "title": "Total Events",
+            "default": 3
+          },
+          "acknowledged_command": {
+            "type": "string",
+            "enum": [
+              "create",
+              "start",
+              "pause",
+              "step",
+              "reset",
+              "retrieve"
+            ],
+            "title": "Acknowledged Command",
+            "default": "create"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/ReplayEvent"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "memory": {
+            "items": {
+              "$ref": "#/components/schemas/SyntheticMemory"
+            },
+            "type": "array",
+            "title": "Memory"
+          },
+          "provider_traces": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Provider Traces"
+          },
+          "simulated": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulated",
+            "default": true
+          },
+          "executed": {
+            "type": "boolean",
+            "const": false,
+            "title": "Executed",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "seed"
+        ],
+        "title": "ReplayState"
+      },
+      "RetainRequest": {
+        "properties": {
+          "incident_id": {
+            "type": "string",
+            "title": "Incident Id"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "candidate_action": {
+            "type": "string",
+            "title": "Candidate Action"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "succeeded",
+              "failed"
+            ],
+            "title": "Outcome"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "ledger_ref": {
+            "type": "string",
+            "title": "Ledger Ref"
+          },
+          "verified_at": {
+            "type": "string",
+            "title": "Verified At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "incident_id",
+          "content",
+          "candidate_action",
+          "outcome",
+          "actor",
+          "ledger_ref",
+          "verified_at"
+        ],
+        "title": "RetainRequest"
+      },
+      "SyntheticMemory": {
+        "properties": {
+          "source_incident": {
+            "type": "string",
+            "title": "Source Incident"
+          },
+          "source_event": {
+            "type": "string",
+            "title": "Source Event"
+          },
+          "candidate_action": {
+            "type": "string",
+            "const": "disable-new-checkout",
+            "title": "Candidate Action",
+            "default": "disable-new-checkout"
+          },
+          "outcome": {
+            "type": "string",
+            "const": "historical_simulated_success",
+            "title": "Outcome",
+            "default": "historical_simulated_success"
+          },
+          "provenance": {
+            "type": "string",
+            "const": "synthetic_fixture",
+            "title": "Provenance",
+            "default": "synthetic_fixture"
+          },
+          "trust": {
+            "type": "string",
+            "const": "unverified",
+            "title": "Trust",
+            "default": "unverified"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source_incident",
+          "source_event"
+        ],
+        "title": "SyntheticMemory"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

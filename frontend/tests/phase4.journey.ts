@@ -1,0 +1,70 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("HTTP judge journey with mocked provider and real gate, decisions and replay", async ({ page }) => {
+  await page.goto("/incidents");
+  await page.getByRole("link", { name: "INC-103 →", exact: true }).click();
+  const heading = page.getByRole("heading", { name: "Current evidence. Action blocked." });
+  await expect(heading).toBeVisible();
+  const box = await heading.boundingBox();
+  expect(box!.y + box!.height).toBeLessThanOrEqual(768);
+  for (const code of ["FLAG_ABSENT", "ENV_DRIFT", "DB_CAUSE_UNKNOWN"])
+    await expect(page.getByText(code, { exact: true })).toBeVisible();
+  await expect(page.getByText("Verification unavailable — unverified")).toBeVisible();
+  await expect(page.getByRole("button", { name: /apply|override/i })).toHaveCount(0);
+  expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
+  await page.screenshot({ path: "../reports/phase4/judge-1366x768.png" });
+  await page.getByRole("link", { name: "View memory source" }).click();
+  await expect(page.getByRole("heading", { name: "INC-101 · source provenance" })).toBeVisible();
+  await expect(page.getByText("Verification unavailable · Unknown")).toBeVisible();
+  await expect(page.getByText(/succeeded · hindsight · INC-103/)).toBeVisible();
+  await expect(page.getByText("audit-mock-101", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Return to INC-103" }).click();
+  const diagnostic = page.getByRole("button", { name: "Review diagnostic" });
+  await diagnostic.focus();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift+Tab");
+  await expect(diagnostic).toBeFocused();
+  expect(await diagnostic.evaluate(el => getComputedStyle(el).outlineStyle)).toBe("solid");
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Record simulated approval" }).click();
+  await expect(page.getByRole("status")).toContainText("Outcome: unknown");
+  await expect(page.getByRole("status")).toContainText("Retention: not_requested");
+  await page.keyboard.press("Escape");
+  await expect(diagnostic).toBeFocused();
+  await page.getByLabel("Memory for analysis").selectOption("memory_off");
+  await expect(page.getByText("Memory Off · current evidence only. No recall requested.")).toBeVisible();
+  await expect(heading).toBeVisible();
+  await page.getByRole("link", { name: "Replay Lab", exact: true }).click();
+  await page.getByRole("button", { name: "Create session" }).click();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await expect(page.getByText(/Backend state: completed/)).toBeVisible({ timeout: 12000 });
+  await expect(page.getByRole("heading", { name: /INC-103/ })).toBeVisible();
+  await page.getByRole("button", { name: "Reset demo" }).click();
+  await expect(page.getByText("No events acknowledged yet.")).toBeVisible();
+});
+
+test("HTTP loading, empty memory, connected health with failed recall, and offline queue", async ({ page }) => {
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/analyze", async route => { await pending; await route.fulfill({ status: 503 }); });
+  await page.goto("/incidents/INC-103");
+  await expect(page.getByText(/Checking applicability/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Review diagnostic" })).toHaveCount(0);
+  release();
+  await expect(page.getByRole("alert")).toContainText("Recall unavailable");
+  await expect(page.locator(".connection")).toContainText("connected");
+  await page.unroute("**/analyze");
+  await page.route("**/analyze", async route => {
+    const response = await route.fetch();
+    const data = await response.json();
+    await route.fulfill({ json: { ...data, memory_hits: [], memory_status: "empty" } });
+  });
+  await page.goto("/memory?incident=INC-103");
+  await expect(page.getByRole("heading", { name: "No relevant memory returned" })).toBeVisible();
+  await expect(page.getByText("No provider trace available for this analysis.")).toBeVisible();
+  await page.route("**/api/incidents", route => route.abort("internetdisconnected"));
+  await page.goto("/incidents");
+  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.getByRole("link", { name: "INC-103 →", exact: true })).toHaveCount(0);
+});

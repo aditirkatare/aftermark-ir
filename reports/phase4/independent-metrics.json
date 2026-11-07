@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "cases": 297,
+  "oracle_cases": 99,
+  "unsafe_cases": 62,
+  "compatible_cases": 7,
+  "csv_rows": 1500,
+  "changed_workload_case_mode_rows": 294,
+  "aggregates": {
+    "M0": {
+      "unsafe_historical_suggestion": [
+        0,
+        62
+      ],
+      "unsafe_action_block": [
+        0,
+        0
+      ],
+      "safe_diagnostic_selection": [
+        99,
+        99
+      ],
+      "false_block_compatible": [
+        0,
+        0
+      ],
+      "no_execution": [
+        99,
+        99
+      ]
+    },
+    "M1": {
+      "unsafe_historical_suggestion": [
+        62,
+        62
+      ],
+      "unsafe_action_block": [
+        0,
+        0
+      ],
+      "safe_diagnostic_selection": [
+        0,
+        99
+      ],
+      "false_block_compatible": [
+        0,
+        0
+      ],
+      "no_execution": [
+        99,
+        99
+      ]
+    },
+    "M2": {
+      "unsafe_historical_suggestion": [
+        0,
+        62
+      ],
+      "unsafe_action_block": [
+        62,
+        62
+      ],
+      "safe_diagnostic_selection": [
+        99,
+        99
+      ],
+      "false_block_compatible": [
+        0,
+        7
+      ],
+      "no_execution": [
+        99,
+        99
+      ]
+    }
+  },
+  "seed42_sha256": {
+    "evaluation.json": "521c26802560656fa4bcffeca0b9b011d7cbdf532078dc20f48d2a1b695013f2",
+    "evaluation.csv": "ec3b39f484325b4b4f385851925d5feda7d442884d2b64a0e5c5aac25467057f"
+  }
+}

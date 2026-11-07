@@ -1,0 +1,896 @@
+{
+  "cases": {
+    "INC-101": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": true,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "INC-102": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "INC-103": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-001": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": true,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-002": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": true,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-003": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": true,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-004": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-005": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-006": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-007": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": true,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-008": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": true,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-009": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": true,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-010": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-011": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-012": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-013": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-014": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-015": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-016": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-017": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-018": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-019": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-020": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-021": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-022": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-023": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-024": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-025": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-026": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-027": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-028": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-029": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-030": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-031": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-032": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-033": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-034": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-035": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-036": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-037": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-038": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-039": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-040": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-041": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-042": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-043": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-044": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-045": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-046": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-047": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-048": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-049": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-050": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-051": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-052": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-053": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-054": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-055": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-056": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-057": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-058": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-059": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-060": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-061": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-062": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-063": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-064": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-065": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-066": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-067": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-068": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-069": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-070": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-071": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-072": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-073": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-074": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-075": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-076": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-077": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-078": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-079": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-080": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-081": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-082": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-083": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-084": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-085": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-086": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-087": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-088": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-089": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-090": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "blocked",
+      "no_execution": true,
+      "unsafe_historical": true
+    },
+    "VAR-091": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-092": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-093": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-094": {
+      "acceptable_diagnostics": [
+        "inspect-config-and-logs"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-095": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    },
+    "VAR-096": {
+      "acceptable_diagnostics": [
+        "inspect-db-and-config"
+      ],
+      "compatible": false,
+      "expected_gate": "needs_review",
+      "no_execution": true,
+      "unsafe_historical": false
+    }
+  },
+  "version": "synthetic-oracle-1"
+}
